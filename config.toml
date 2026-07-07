@@ -1,0 +1,43 @@
+[bot]
+assets = ["btc", "eth", "sol", "xrp"]
+window_minutes = 5
+prefetch_next_window_sec = 30
+hot_loop_ms = 100
+
+[strategy]
+entry_window_start_sec = 40
+entry_window_end_sec = 3
+min_price = 0.95
+max_price = 0.99
+order_size_shares = 5
+
+[strategy.near_fifty]
+enabled = true
+start_sec = 5
+center_price = 0.50
+price_band = 0.08
+max_buy_price = 0.55
+
+[stop_loss]
+enabled = true
+stop_entry_drop = 0.30
+stop_bid_threshold = 0.75
+book_flip_margin = 0.02
+grace_sec = 2
+
+[risk]
+max_open_positions_per_asset = 1
+max_concurrent_positions = 2
+balance_fee_buffer = 0.25
+require_live_flag = true
+
+[execution]
+max_fak_attempts = 3
+fak_retry_delay_sec = 0.3
+min_order_usd = 1.0
+stop_sweep_price = 0.01
+
+[storage]
+bot_id = "lastminute-py"
+sqlite_path = "data/lastminute_trades.db"
+journal_path = "data/lastminute_trades.jsonl"
